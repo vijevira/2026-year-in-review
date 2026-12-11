@@ -90,10 +90,16 @@
           </div>
         </div>
 
-        <button type="button" class="scroll-cue reveal" id="startStoryBtn">
-          <span>scroll git log</span>
-          <span class="scroll-arrow" aria-hidden="true">↓</span>
-        </button>
+        <div class="hero-actions reveal">
+          <button type="button" class="story-play-btn" id="storyPlayBtn">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span>Play my year</span>
+          </button>
+          <button type="button" class="scroll-cue" id="startStoryBtn">
+            <span>scroll git log</span>
+            <span class="scroll-arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -234,7 +240,17 @@
                 </div>
                 <div class="media-frame">
                   <img src="./assets/chhakkadi-gameplay.png" alt="Chhakkadi gameplay screenshot" />
+                  <div class="demo demo-chhakkadi" aria-hidden="true">
+                    <div class="d-table"></div>
+                    <span class="d-seat s1">A</span><span class="d-seat s2">B</span><span class="d-seat s3">A</span><span class="d-seat s4">B</span><span class="d-seat s5">A</span><span class="d-seat s6">B</span>
+                    <span class="d-card c1"></span><span class="d-card c2"></span><span class="d-card c3"></span><span class="d-card c4"></span><span class="d-card c5"></span><span class="d-card c6"></span>
+                    <span class="d-play p1">K♠</span><span class="d-play p2">9♠</span><span class="d-play p3">A♠</span>
+                    <span class="d-toast">Team A wins the trick</span>
+                  </div>
+                  <div class="demo-caption" aria-hidden="true"><span>3 games: Chhakkadi, Dehla Pakad, Call Break</span><span>Rooms shared by a 6-character code</span><span>Offline vs bots, same rule engine as online</span><span>Browser, installable PWA and Android app</span></div>
+                  <span class="demo-badge" aria-hidden="true"></span>
                 </div>
+                <ul class="sr-only"><li>3 games: Chhakkadi, Dehla Pakad, Call Break</li><li>Rooms shared by a 6-character code</li><li>Offline vs bots, same rule engine as online</li><li>Browser, installable PWA and Android app</li></ul>
               </div>
 
               <div class="card-bottom">
@@ -317,7 +333,17 @@
                 </div>
                 <div class="media-frame">
                   <img src="./assets/blindshare-og.png" alt="BlindShare peer-to-peer sharing preview" />
+                  <div class="demo demo-blindshare" aria-hidden="true">
+                    <div class="d-peer left"><span class="d-dot"></span>You</div>
+                    <div class="d-wire"><span class="d-file">📄</span></div>
+                    <div class="d-peer right"><span class="d-dot"></span>Peer</div>
+                    <div class="d-progress"><span></span></div>
+                    <div class="d-server">signaling server sees: <b>nothing</b></div>
+                  </div>
+                  <div class="demo-caption" aria-hidden="true"><span>6 tools: Drop, Snippet, Text, Secret, Show, Cast</span><span>WebRTC, DTLS-encrypted, browser to browser</span><span>Rooms are 2 peers, one shot, then destroyed</span><span>No accounts, no uploads, no history</span></div>
+                  <span class="demo-badge" aria-hidden="true"></span>
                 </div>
+                <ul class="sr-only"><li>6 tools: Drop, Snippet, Text, Secret, Show, Cast</li><li>WebRTC, DTLS-encrypted, browser to browser</li><li>Rooms are 2 peers, one shot, then destroyed</li><li>No accounts, no uploads, no history</li></ul>
               </div>
 
               <div class="card-bottom">
@@ -392,7 +418,16 @@
                 </div>
                 <div class="media-frame">
                   <img src="./assets/blindchat-chat.png" alt="BlindChat encrypted messaging screenshot" />
+                  <div class="demo demo-blindchat" aria-hidden="true">
+                    <div class="d-msg in m1"><span class="d-scramble">x9#Lq@2!vR</span><span class="d-plain">Reached home?</span></div>
+                    <div class="d-msg out m2"><span class="d-scramble">7&amp;kPz$1m</span><span class="d-plain">Yes, just now 🙂</span></div>
+                    <div class="d-msg in m3"><span class="d-scramble">Qw!3x%Lr0#</span><span class="d-plain">🎤 voice note · 0:07</span></div>
+                    <div class="d-lock">🔒 E2E · disappears in <b class="d-ttl">7d</b></div>
+                  </div>
+                  <div class="demo-caption" aria-hidden="true"><span>Text, voice notes, photos and video messages</span><span>Group chats, voice and video calls with screen share</span><span>ECDH P-256 + AES-256-GCM on the device</span><span>The server only ever stores ciphertext</span></div>
+                  <span class="demo-badge" aria-hidden="true"></span>
                 </div>
+                <ul class="sr-only"><li>Text, voice notes, photos and video messages</li><li>Group chats, voice and video calls with screen share</li><li>ECDH P-256 + AES-256-GCM on the device</li><li>The server only ever stores ciphertext</li></ul>
               </div>
 
               <div class="card-bottom">
@@ -467,7 +502,16 @@
                 </div>
                 <div class="media-frame">
                   <img src="./assets/crondeck-preview.svg" alt="CronDeck execution log and uptime monitor visual" />
+                  <div class="demo demo-crondeck" aria-hidden="true">
+                    <div class="d-job"><code>*/15 * * * *</code><span>GET /health</span><span class="d-status ok">200 · 142ms</span></div>
+                    <div class="d-job run"><code>0 9 * * 1</code><span>POST /report</span><span class="d-status pending">running…</span><span class="d-status ok late">200 · 318ms</span></div>
+                    <div class="d-job"><code>30 2 * * *</code><span>GET /backup</span><span class="d-status ok">200 · 96ms</span></div>
+                    <div class="d-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="demo-caption" aria-hidden="true"><span>Cron expressions with explicit IANA timezones</span><span>Run now, plus full execution history</span><span>Status, HTTP code, duration and response excerpt</span><span>SSRF-aware URL validation and rate limits</span></div>
+                  <span class="demo-badge" aria-hidden="true"></span>
                 </div>
+                <ul class="sr-only"><li>Cron expressions with explicit IANA timezones</li><li>Run now, plus full execution history</li><li>Status, HTTP code, duration and response excerpt</li><li>SSRF-aware URL validation and rate limits</li></ul>
               </div>
 
               <div class="card-bottom">
@@ -543,7 +587,15 @@
                 </div>
                 <div class="media-frame">
                   <img src="./assets/wishly-og.png" alt="Wishly automated greetings preview" />
+                  <div class="demo demo-wishly" aria-hidden="true">
+                    <div class="d-envelope"><span class="d-flap"></span><span class="d-seal">W</span><span class="d-letter">Happy <b>30th</b> Birthday! 🎂</span></div>
+                    <div class="d-confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="d-channels"><span>WhatsApp</span><span>Telegram</span><span>Email</span><span>Slack</span></div>
+                  </div>
+                  <div class="demo-caption" aria-hidden="true"><span>WhatsApp, Telegram, email, Discord and Slack</span><span>Animated wax-sealed web cards with reactions</span><span>Group cards that friends can co-sign</span><span>AI wish generator in 5 tones</span></div>
+                  <span class="demo-badge" aria-hidden="true"></span>
                 </div>
+                <ul class="sr-only"><li>WhatsApp, Telegram, email, Discord and Slack</li><li>Animated wax-sealed web cards with reactions</li><li>Group cards that friends can co-sign</li><li>AI wish generator in 5 tones</li></ul>
               </div>
 
               <div class="card-bottom">
@@ -630,7 +682,15 @@
                       <span class="echo-bubble-tag">On-Device</span>
                     </div>
                   </div>
+                  <div class="demo demo-endraecho" aria-hidden="true">
+                    <div class="d-msg in e1">Free this weekend? 🎬</div>
+                    <span class="d-spark">✨</span>
+                    <div class="d-suggest"><span class="d-suggest-label">in your style</span>Haha yes! Saturday evening works 🍿</div>
+                  </div>
+                  <div class="demo-caption" aria-hidden="true"><span>✨ bubble suggests replies in your style</span><span>Remembers each person across WhatsApp, Instagram, Telegram</span><span>Local memory, encrypted with SQLCipher</span><span>Groq → Gemini, with privacy masking</span></div>
+                  <span class="demo-badge" aria-hidden="true"></span>
                 </div>
+                <ul class="sr-only"><li>✨ bubble suggests replies in your style</li><li>Remembers each person across WhatsApp, Instagram, Telegram</li><li>Local memory, encrypted with SQLCipher</li><li>Groq → Gemini, with privacy masking</li></ul>
               </div>
 
               <div class="card-bottom">
@@ -704,7 +764,15 @@
                 </div>
                 <div class="media-frame">
                   <img src="./assets/closrparty-hub.png" alt="ClosrParty mobile hub screenshot" />
+                  <div class="demo demo-closrparty" aria-hidden="true">
+                    <div class="d-phone a"><span class="d-tz">IST · 09:12</span><svg viewBox="0 0 60 30" class="d-doodle"><path d="M4 22 C 14 2, 22 2, 30 16 S 46 30, 56 8"/></svg></div>
+                    <span class="d-poke">💗</span>
+                    <div class="d-phone b"><span class="d-tz">PST · 19:42</span><span class="d-walkie">🎙️ hold to talk</span></div>
+                  </div>
+                  <div class="demo-caption" aria-hidden="true"><span>A party of two, for long-distance couples</span><span>Walkie-talkie talk and pokes</span><span>Doodles on each other's home screen</span><span>Watch, play and a Memory Vault, time-zone aware</span></div>
+                  <span class="demo-badge" aria-hidden="true"></span>
                 </div>
+                <ul class="sr-only"><li>A party of two, for long-distance couples</li><li>Walkie-talkie talk and pokes</li><li>Doodles on each other's home screen</li><li>Watch, play and a Memory Vault, time-zone aware</li></ul>
               </div>
 
               <div class="card-bottom">
@@ -977,6 +1045,18 @@
       </div>
     </section>
   </main>
+
+  <!-- Story mode: auto-advancing playback, like a Wrapped story -->
+  <div class="story-segments" id="storySegments" aria-hidden="true" hidden></div>
+  <div class="story-bar" id="storyBar" role="region" aria-label="Story mode controls" hidden>
+    <button type="button" class="story-btn" id="storyPrev" aria-label="Previous section">‹</button>
+    <button type="button" class="story-btn story-toggle" id="storyToggle" aria-label="Pause">
+      <span class="pause-icon" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="story-btn" id="storyNext" aria-label="Next section">›</button>
+    <span class="story-label" id="storyLabel" aria-live="polite"></span>
+    <button type="button" class="story-btn story-close" id="storyClose" aria-label="Exit story mode">✕</button>
+  </div>
 
   <script src="./js/vendor/gsap.min.js" defer></script>
   <script src="./js/vendor/ScrollTrigger.min.js" defer></script>

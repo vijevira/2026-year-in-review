@@ -240,8 +240,8 @@
         .from(hero.querySelector('.hero-title'), { y: 34, opacity: 0 }, '-=0.55')
         .from(hero.querySelector('.hero-tagline'), { y: 20, opacity: 0 }, '-=0.55')
         .from(hero.querySelectorAll('.hero-ai-row > *'), { y: 12, opacity: 0, stagger: 0.05, duration: 0.5 }, '-=0.5')
-        .from(hero.querySelectorAll('.stat-card'), { y: 28, opacity: 0, scale: 0.94, stagger: 0.08 }, '-=0.35')
-        .from(hero.querySelector('.scroll-cue'), { y: 10, opacity: 0, duration: 0.5 }, '-=0.3');
+        .from(hero.querySelectorAll('.stat-card'), { y: 28, opacity: 0, scale: 0.94, stagger: 0.08, clearProps: 'transform' }, '-=0.35')
+        .from(hero.querySelector('.hero-actions'), { y: 10, opacity: 0, duration: 0.5 }, '-=0.3');
     }
 
     // Every other section: its pieces rise in when it enters
@@ -267,9 +267,9 @@
       }
 
       const grids = [
-        ['.year-strip .month', { y: 18, opacity: 0, stagger: 0.04, duration: 0.5 }],
-        ['.also-card', { y: 22, opacity: 0, scale: 0.96, stagger: 0.05, duration: 0.55 }],
-        ['.workflow-step', { y: 22, opacity: 0, stagger: 0.1, duration: 0.6 }],
+        ['.year-strip .month', { y: 18, opacity: 0, stagger: 0.04, duration: 0.5, clearProps: 'transform' }],
+        ['.also-card', { y: 22, opacity: 0, scale: 0.96, stagger: 0.05, duration: 0.55, clearProps: 'transform' }],
+        ['.workflow-step', { y: 22, opacity: 0, stagger: 0.1, duration: 0.6, clearProps: 'transform' }],
         ['.tool-bar > span', { scaleX: 0, transformOrigin: 'left center', stagger: 0.08, duration: 0.8 }],
       ];
       grids.forEach(([sel, vars]) => {
@@ -326,4 +326,247 @@
       });
     });
   }
+})();
+
+// ==================== GIF-LIKE LOOPS: typewriter prompts ====================
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  document.querySelectorAll('.flip-card').forEach((card) => {
+    const quote = card.querySelector('.prompt-quote');
+    if (!quote) return;
+    const full = quote.textContent;
+    // Screen readers get the whole prompt at once; the typed copy is visual only
+    quote.textContent = '';
+    const sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = full;
+    // An invisible full copy holds the final height, so nothing below jumps while typing
+    const ghost = document.createElement('span');
+    ghost.className = 'type-ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.textContent = full;
+    const overlay = document.createElement('span');
+    overlay.className = 'type-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    const typed = document.createElement('span');
+    typed.className = 'typed';
+    typed.textContent = full;
+    const caret = document.createElement('span');
+    caret.className = 'type-caret';
+    overlay.append(typed, caret);
+    quote.append(sr, ghost, overlay);
+
+    let raf = 0;
+    function type() {
+      cancelAnimationFrame(raf);
+      // Long prompts type faster, so every prompt finishes in about 2 seconds
+      const cps = Math.max(45, full.length / 2.1);
+      const start = performance.now();
+      const step = (now) => {
+        const n = Math.min(full.length, Math.floor(((now - start) / 1000) * cps));
+        typed.textContent = full.slice(0, n);
+        if (n < full.length) raf = requestAnimationFrame(step);
+      };
+      typed.textContent = '';
+      raf = requestAnimationFrame(step);
+    }
+
+    let wasFlipped = card.classList.contains('is-flipped');
+    new MutationObserver(() => {
+      const flipped = card.classList.contains('is-flipped');
+      if (flipped && !wasFlipped) setTimeout(type, 260); // start once the flip is under way
+      if (!flipped) {
+        cancelAnimationFrame(raf);
+        typed.textContent = full;
+      }
+      wasFlipped = flipped;
+    }).observe(card, { attributes: true, attributeFilter: ['class'] });
+  });
+})();
+
+// ==================== STORY MODE: auto-advancing playback ====================
+(function () {
+  const playBtn = document.getElementById('storyPlayBtn');
+  const bar = document.getElementById('storyBar');
+  const segWrap = document.getElementById('storySegments');
+  if (!playBtn || !bar || !segWrap) return;
+
+  const sections = Array.from(document.querySelectorAll('.snap-section'));
+  const toggleBtn = document.getElementById('storyToggle');
+  const label = document.getElementById('storyLabel');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Seconds per section; project cards show the front, then flip to the first prompt
+  const durationFor = (sec) => {
+    if (sec.classList.contains('hero-section')) return 4.5;
+    if (sec.classList.contains('project-section')) return 7;
+    if (sec.classList.contains('timeline-section')) return 6;
+    return 5;
+  };
+
+  const segs = sections.map(() => {
+    const s = document.createElement('span');
+    s.className = 'story-seg';
+    s.innerHTML = '<span class="story-seg-fill"></span>';
+    segWrap.appendChild(s);
+    return s;
+  });
+
+  let active = false;
+  let paused = false;
+  let index = 0;
+  let elapsed = 0;
+  let last = 0;
+  let raf = 0;
+  let flippedHere = false;
+
+  function cardIn(i) {
+    return sections[i] && sections[i].querySelector('.flip-card');
+  }
+
+  function unflip(i) {
+    const c = cardIn(i);
+    if (c && c.classList.contains('is-flipped')) c.click();
+  }
+
+  function paintSegments() {
+    segs.forEach((s, i) => {
+      const fill = s.firstChild;
+      const pct = i < index ? 100 : i > index ? 0 : Math.min(100, (elapsed / durationFor(sections[index])) * 100);
+      fill.style.width = pct + '%';
+    });
+  }
+
+  function goTo(i) {
+    if (flippedHere) unflip(index);
+    flippedHere = false;
+    index = Math.max(0, Math.min(sections.length - 1, i));
+    elapsed = 0;
+    sections[index].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    const name = sections[index].getAttribute('aria-label') || '';
+    label.textContent = `${String(index + 1).padStart(2, '0')} / ${sections.length} · ${name}`;
+    paintSegments();
+  }
+
+  function tick(now) {
+    if (!active) return;
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (!paused) {
+      elapsed += dt;
+      const dur = durationFor(sections[index]);
+      const c = cardIn(index);
+      if (c && !flippedHere && elapsed > dur * 0.45) {
+        if (!c.classList.contains('is-flipped')) c.click();
+        flippedHere = true;
+      }
+      if (elapsed >= dur) {
+        if (index < sections.length - 1) goTo(index + 1);
+        else { paintSegments(); stop(); return; }
+      }
+      paintSegments();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  // Controls fade out while playing, like a video player; pausing or using them brings them back
+  let idleTimer = 0;
+  function wake() {
+    bar.classList.remove('is-idle');
+    clearTimeout(idleTimer);
+    if (active && !paused) idleTimer = setTimeout(() => bar.classList.add('is-idle'), 2600);
+  }
+
+  function setPaused(p) {
+    paused = p;
+    bar.classList.toggle('is-paused', p);
+    toggleBtn.setAttribute('aria-label', p ? 'Play' : 'Pause');
+    wake();
+  }
+
+  function start() {
+    active = true;
+    document.documentElement.classList.add('story-on');
+    bar.hidden = false;
+    segWrap.hidden = false;
+    setPaused(false);
+    goTo(0);
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+    toggleBtn.focus({ preventScroll: true });
+  }
+
+  function stop() {
+    active = false;
+    cancelAnimationFrame(raf);
+    if (flippedHere) unflip(index);
+    flippedHere = false;
+    document.documentElement.classList.remove('story-on');
+    clearTimeout(idleTimer);
+    bar.classList.remove('is-idle');
+    bar.hidden = true;
+    segWrap.hidden = true;
+  }
+
+  playBtn.addEventListener('click', start);
+  bar.addEventListener('pointerenter', wake);
+  bar.addEventListener('focusin', wake);
+  window.addEventListener('mousemove', () => { if (active) wake(); }, { passive: true });
+  toggleBtn.addEventListener('click', () => setPaused(!paused));
+  document.getElementById('storyNext').addEventListener('click', () => { if (index < sections.length - 1) goTo(index + 1); });
+  document.getElementById('storyPrev').addEventListener('click', () => goTo(index - 1));
+  document.getElementById('storyClose').addEventListener('click', stop);
+
+  // Reaching for the page pauses the story; keys control it
+  const pauseOnUser = () => { if (active && !paused) setPaused(true); };
+  window.addEventListener('wheel', pauseOnUser, { passive: true });
+  window.addEventListener('touchstart', (e) => { if (!bar.contains(e.target)) pauseOnUser(); }, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (!active) return;
+    if (e.key === 'Escape') { stop(); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (index < sections.length - 1) goTo(index + 1); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); return; }
+    if (e.key === ' ' && !e.target.closest('button, a, [role="button"]')) { e.preventDefault(); setPaused(!paused); return; }
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) pauseOnUser();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseOnUser(); });
+})();
+
+// ==================== HOVER-TO-PLAY DEMOS ====================
+// Desktop: a card's demo plays while the mouse is over it.
+// Touch screens (no hover) and story mode: it plays while the card is on screen.
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return; // still screenshots only; the facts stay available to screen readers
+
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const scenes = Array.from(document.querySelectorAll('.project-section .flip-scene'))
+    .filter((el) => el.querySelector('.demo'));
+  const state = new Map(scenes.map((el) => [el, { hover: false, visible: false }]));
+
+  function update(el) {
+    const s = state.get(el);
+    const storyOn = document.documentElement.classList.contains('story-on');
+    const play = s.hover || ((!canHover || storyOn) && s.visible);
+    el.classList.toggle('is-playing', play);
+  }
+
+  scenes.forEach((el) => {
+    el.addEventListener('mouseenter', () => { state.get(el).hover = true; update(el); });
+    el.addEventListener('mouseleave', () => { state.get(el).hover = false; update(el); });
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      state.get(e.target).visible = e.intersectionRatio >= 0.55;
+      update(e.target);
+    });
+  }, { threshold: [0, 0.55] });
+  scenes.forEach((el) => io.observe(el));
+
+  // Re-evaluate when story mode starts or stops
+  new MutationObserver(() => scenes.forEach(update))
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 })();
