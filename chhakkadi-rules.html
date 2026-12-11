@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="no-snap">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chhakkadi rules — Vijendra Kumar's 2026</title>
+  <meta name="description" content="Full rules of Chhakkadi, a 6-player regional card game, as given to the AI that built the game." />
+  <meta name="theme-color" content="#080A0C" />
+  <link rel="icon" type="image/png" href="./assets/profile.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <main class="rules-page">
+    <a class="rules-back" href="./index.html#chhakkadi">← Back to my 2026</a>
+
+    <header class="rules-header">
+      <div class="hero-eyebrow">$ cat chhakkadi-rules.txt</div>
+      <h1 class="rules-title">Chhakkadi rules</h1>
+      <p class="rules-intro">A 6-player regional card game that wasn't available anywhere online. These are the rules I wrote down and gave to the AI with the first prompt, in May 2026.</p>
+    </header>
+
+    <section class="rules-block">
+      <h2>🎯 Core requirement</h2>
+      <ul>
+        <li>6 players per game</li>
+        <li>Players can create a lobby and invite others via a shareable link</li>
+        <li>Real-time gameplay over the internet</li>
+        <li>No bots required (only real players)</li>
+      </ul>
+    </section>
+
+    <section class="rules-block">
+      <h2>🌐 Multiplayer features</h2>
+      <ol>
+        <li><strong>Create room:</strong> the user clicks "Create room", the server generates a unique roomId and returns a shareable link (e.g. <code>/room/ABCD123</code>).</li>
+        <li><strong>Join room:</strong> players join via the link. Max 6 players allowed.</li>
+        <li><strong>Lobby:</strong> shows joined players. The host can start the game when all 6 players are present.</li>
+        <li><strong>Real-time sync:</strong> all game state is managed on the server, which broadcasts updates to all clients.</li>
+        <li><strong>Reconnect handling:</strong> a player can rejoin using the same session if disconnected.</li>
+      </ol>
+    </section>
+
+    <section class="rules-block">
+      <h2>👥 Players &amp; teams</h2>
+      <ul>
+        <li>Total players: 6</li>
+        <li>Team A → Players 1, 3, 5</li>
+        <li>Team B → Players 2, 4, 6</li>
+        <li>Turn order: clockwise</li>
+      </ul>
+    </section>
+
+    <section class="rules-block">
+      <h2>🃏 Cards setup</h2>
+      <ul>
+        <li>Use a standard deck but REMOVE all 2 cards</li>
+        <li>Total cards = 48</li>
+        <li>Card ranking: 3 &lt; 4 &lt; 5 &lt; … &lt; 10 &lt; J &lt; Q &lt; K &lt; A</li>
+      </ul>
+    </section>
+
+    <section class="rules-block">
+      <h2>🔀 Shuffle &amp; cut</h2>
+      <ul>
+        <li>One player is the shuffler</li>
+        <li>The next player performs a cut</li>
+        <li>Then cards are distributed</li>
+      </ul>
+    </section>
+
+    <section class="rules-block">
+      <h2>🎴 Card distribution</h2>
+      <p>Each player gets 8 cards:</p>
+      <ol>
+        <li>3 Hidden cards</li>
+        <li>3 Visible cards</li>
+        <li>2 Private cards</li>
+      </ol>
+    </section>
+
+    <section class="rules-block rules-important">
+      <h2>👁️ Card visibility (very important)</h2>
+      <ul>
+        <li><strong>Hidden cards:</strong> NOT visible to anyone (including the owner). Always shown as a card back (🂠). Revealed only when played.</li>
+        <li><strong>Visible cards:</strong> visible to all players.</li>
+        <li><strong>Private cards:</strong> visible only to that player, hidden from others.</li>
+      </ul>
+    </section>
+
+    <section class="rules-block">
+      <h2>🧠 Bidding phase</h2>
+      <ul>
+        <li>Starts from the next player after the shuffler</li>
+        <li>Minimum bid = 6</li>
+        <li>Options: 6, 7, 8 or PASS</li>
+        <li>Each next player must bid higher or pass</li>
+        <li>Highest bidder wins and selects the trump suit</li>
+      </ul>
+      <p><strong>Special case:</strong> if ALL players pass, the shuffler can start with a bid ≥ 5, and the shuffler selects trump.</p>
+    </section>
+
+    <section class="rules-block">
+      <h2>🎯 Trump selection</h2>
+      <p>The highest bidder selects the trump suit: Hearts, Diamonds, Clubs or Spades.</p>
+    </section>
+
+    <section class="rules-block">
+      <h2>🎮 Gameplay rules</h2>
+      <ul>
+        <li>Total tricks = 8</li>
+        <li>Each player plays one card per turn</li>
+      </ul>
+      <ol>
+        <li><strong>Follow suit is mandatory:</strong> if a player has the lead suit in VISIBLE cards or in-hand cards, they must play that suit.</li>
+        <li><strong>Winning is NOT compulsory:</strong> a player can play a lower card even if a higher card is available.</li>
+        <li><strong>If a player does NOT have the lead suit in visible cards,</strong> they can play any card, a trump, or a hidden card.</li>
+        <li><strong>Hidden card usage:</strong> allowed only if the player does NOT have the lead suit in visible cards, or when the player is starting the trick. It acts as a blind/guess move.</li>
+        <li><strong>Trump usage:</strong> not mandatory.</li>
+      </ol>
+    </section>
+
+    <section class="rules-block">
+      <h2>🏆 Trick winner</h2>
+      <ul>
+        <li>The highest card of the lead suit wins</li>
+        <li>If trump is played → the highest trump wins</li>
+      </ul>
+    </section>
+
+    <section class="rules-block">
+      <h2>📊 Scoring system</h2>
+      <p><strong>If bid = 6, 7 or 8:</strong></p>
+      <ul>
+        <li>Win → +6 points (if the opponent wins, −6 on the shuffler)</li>
+        <li>Lose: 6 → −12, 7 → −14, 8 → −16</li>
+      </ul>
+      <p><strong>If bid = 5</strong> (only the shuffler can bid 5):</p>
+      <ul>
+        <li>Win → +5</li>
+        <li>Lose → −5</li>
+      </ul>
+    </section>
+
+    <section class="rules-block">
+      <h2>🔥 Special rule</h2>
+      <p>If the bidding team wins the first 6 tricks, the last player who won a trick may optionally call "8". If successful → total points = 8, else −16.</p>
+    </section>
+
+    <section class="rules-block">
+      <h2>👑 Gulam &amp; Raja system</h2>
+      <p>If the shuffler's score reaches −26, that player becomes <strong>"GULAM"</strong> and the next opponent player becomes <strong>"RAJA"</strong>.</p>
+      <ul>
+        <li>Raja will not shuffle the cards; the shuffle moves to the next player.</li>
+        <li>The shuffle moves to the next player in Gulam's team.</li>
+      </ul>
+      <p>Score reset: <code>newScore = (26 + scoreAtGulam) − 26</code></p>
+    </section>
+
+    <section class="rules-block">
+      <h2>🔻 Negative score rule</h2>
+      <p>If the score becomes positive, the next opponent player shuffles, with the equivalent negative score.</p>
+      <p><strong>Example:</strong> 0 → shuffler team wins → +5. The next player starts with −5.</p>
+    </section>
+
+    <footer class="rules-footer">
+      <a class="link-btn" href="https://chhakkadi.endra.in" target="_blank" rel="noopener noreferrer">Play Chhakkadi ↗</a>
+      <a class="link-btn secondary" href="./index.html#chhakkadi">← Back to my 2026</a>
+    </footer>
+  </main>
+</body>
+</html>

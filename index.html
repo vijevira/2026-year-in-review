@@ -4,982 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026: Built with AI — Vijendra Kumar's Year in Review</title>
-  <meta name="description" content="17 personal projects shipped, 10 domains active, 4 Google Play apps, and 1,520 Git commits in 2026 — built with Claude, Gemini & Antigravity." />
+  <meta name="description" content="17 personal projects shipped, 10 domains active, 4 Google Play apps, and 1,523 GitHub contributions in 2026 — built with Claude, Gemini, Antigravity, ChatGPT & GitHub Copilot." />
   <meta name="theme-color" content="#080A0C" />
 
   <!-- Open Graph / LinkedIn -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://2026.endra.in/" />
+  <meta property="og:url" content="https://2026.vijevira.in/" />
   <meta property="og:title" content="2026: Built with AI — Vijendra Kumar's Year in Review" />
-  <meta property="og:description" content="17 personal projects shipped, 10 domains active, 4 Google Play apps, and 1,520 Git commits in 2026 — built with Claude, Gemini & Antigravity." />
-  <meta property="og:image" content="https://2026.endra.in/assets/og-preview.png" />
+  <meta property="og:description" content="17 personal projects shipped, 10 domains active, 4 Google Play apps, and 1,523 GitHub contributions in 2026 — built with Claude, Gemini, Antigravity, ChatGPT & GitHub Copilot." />
+  <meta property="og:image" content="https://2026.vijevira.in/assets/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="2026: Built with AI — Vijendra Kumar's Year in Review" />
-  <meta name="twitter:description" content="17 personal projects shipped, 10 domains active, 4 Google Play apps, and 1,520 Git commits in 2026 — built with Claude, Gemini & Antigravity." />
-  <meta name="twitter:image" content="https://2026.endra.in/assets/og-preview.png" />
+  <meta name="twitter:description" content="17 personal projects shipped, 10 domains active, 4 Google Play apps, and 1,523 GitHub contributions in 2026 — built with Claude, Gemini, Antigravity, ChatGPT & GitHub Copilot." />
+  <meta name="twitter:image" content="https://2026.vijevira.in/assets/og-preview.png" />
 
   <link rel="icon" type="image/png" href="./assets/profile.png" />
 
-  <style>
-    :root {
-      --bg: #080A0C;
-      --surface: #0F1418;
-      --surface-elevated: #141B20;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-accent: rgba(57, 255, 136, 0.35);
-      --accent: #39FF88;
-      --accent-dim: rgba(57, 255, 136, 0.12);
-      --accent-glow: rgba(57, 255, 136, 0.28);
-      --text: #F2F6F3;
-      --text-muted: #A7B5AE;
-      --text-soft: #7E8D85;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --radius: 20px;
-      --rail-x: 18px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.5;
-      -webkit-text-size-adjust: 100%;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-    }
-
-    body {
-      margin: 0;
-      width: 100%;
-      max-width: 100%;
-      background:
-        radial-gradient(circle at 85% 12%, rgba(57, 255, 136, 0.08), transparent 40%),
-        radial-gradient(circle at 12% 85%, rgba(57, 255, 136, 0.05), transparent 42%),
-        var(--bg);
-      color: var(--text);
-      overflow-x: clip;
-    }
-
-    /* Subtle terminal grid backdrop */
-    .grid-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
-      background-size: 40px 40px;
-      mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
-    }
-
-    /* Top scroll progress bar */
-    .progress-track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.07);
-      z-index: 100;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #25d96d, var(--accent));
-      box-shadow: 0 0 12px var(--accent-glow);
-      transition: width 120ms ease-out;
-    }
-
-    /* Section counter pill (top right) */
-    .section-pill {
-      position: fixed;
-      top: 12px;
-      right: 14px;
-      z-index: 90;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: rgba(8, 10, 12, 0.84);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-      pointer-events: none;
-    }
-
-    .section-pill strong {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    main {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-    }
-
-    /* Full-screen snap sections */
-    .snap-section {
-      position: relative;
-      height: 100svh;
-      min-height: 100svh;
-      width: 100%;
-      max-width: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 14px 20px;
-      overflow: hidden;
-    }
-
-    .section-inner {
-      width: 100%;
-      max-width: min(980px, 100%);
-      min-width: 0;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .snap-section.is-visible .reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Blinking cursor */
-    .cursor {
-      display: inline-block;
-      width: 0.52ch;
-      height: 0.92em;
-      margin-left: 4px;
-      vertical-align: -0.08em;
-      background-color: var(--accent);
-      animation: blink 1.05s steps(1, end) infinite;
-    }
-
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    /* ==================== HERO SECTION ==================== */
-    .hero-wrap {
-      gap: 14px;
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .hero-top > div {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 22px rgba(57, 255, 136, 0.25);
-      flex-shrink: 0;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      letter-spacing: 0.01em;
-      overflow-wrap: anywhere;
-    }
-
-    .hero-kicker {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--text-soft);
-      margin-top: 2px;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-size: clamp(1.95rem, 8.2vw, 4.4rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      overflow-wrap: break-word;
-    }
-
-    .nowrap-year {
-      white-space: nowrap;
-      display: inline-block;
-    }
-
-    .hero-title .accent-word {
-      color: var(--accent);
-    }
-
-    .hero-tagline {
-      margin: 0;
-      font-size: clamp(1rem, 3.6vw, 1.2rem);
-      color: var(--text-muted);
-      max-width: 660px;
-    }
-
-    .hero-ai-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--text-soft);
-    }
-
-    .ai-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-dim);
-      border: 1px solid var(--border-accent);
-      color: var(--accent);
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      min-width: 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .stat-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      opacity: 0.65;
-    }
-
-    .stat-value {
-      font-size: clamp(1.75rem, 7.5vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-label {
-      margin-top: 6px;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .stat-sub {
-      margin-top: 2px;
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      line-height: 1.3;
-      overflow-wrap: break-word;
-    }
-
-    .scroll-cue {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      width: fit-content;
-      cursor: pointer;
-      transition: border-color 180ms ease, color 180ms ease;
-    }
-
-    .scroll-cue:hover,
-    .scroll-cue:focus-visible {
-      border-color: var(--accent);
-      color: var(--accent);
-      outline: none;
-    }
-
-    .scroll-arrow {
-      display: inline-block;
-      color: var(--accent);
-      animation: bounce 1.8s ease-in-out infinite;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    /* ==================== GIT LOG TIMELINE RAIL ==================== */
-    .project-section .section-inner {
-      position: relative;
-      padding-left: 26px;
-    }
-
-    /* Vertical git log line connecting project sections */
-    .project-section .section-inner::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: -28px;
-      bottom: -20px;
-      width: 2px;
-      background: linear-gradient(
-        to bottom,
-        rgba(57, 255, 136, 0.22),
-        var(--accent) 45%,
-        rgba(57, 255, 136, 0.22)
-      );
-    }
-
-    .project-section.is-first-project .section-inner::before {
-      top: 28px;
-    }
-
-    .project-section.is-last-project .section-inner::before {
-      bottom: 42%;
-    }
-
-    .git-node {
-      position: absolute;
-      left: 1px;
-      top: 22px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 3px solid var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-      z-index: 2;
-    }
-
-    /* ==================== 3D FLIP CARD ==================== */
-    .flip-scene {
-      perspective: 1400px;
-      width: 100%;
-      height: min(84svh, 720px);
-      min-height: 0;
-    }
-
-    .flip-card {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
-      border-radius: var(--radius);
-      outline: none;
-    }
-
-    .flip-card:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 4px;
-    }
-
-    .flip-card.is-flipped {
-      transform: rotateY(180deg);
-    }
-
-    .card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      overscroll-behavior: contain;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-
-    .card-front {
-      z-index: 2;
-    }
-
-    .card-back {
-      transform: rotateY(180deg);
-      background: linear-gradient(160deg, #0D1411 0%, #090C0E 100%);
-      border-color: var(--border-accent);
-    }
-
-    /* Front meta & header */
-    .git-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .git-date {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--accent);
-      letter-spacing: 0.01em;
-    }
-
-    .git-hash {
-      color: var(--text-soft);
-    }
-
-    .card-body-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 0;
-      flex: 1;
-      justify-content: center;
-    }
-
-    .card-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .title-metric-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .project-title {
-      margin: 0;
-      font-size: clamp(1.7rem, 6vw, 2.6rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.05;
-      color: var(--text);
-    }
-
-    .key-stat {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .key-stat-num {
-      font-size: clamp(1.9rem, 7vw, 3rem);
-      font-weight: 800;
-      line-height: 1;
-      color: var(--accent);
-      letter-spacing: -0.03em;
-    }
-
-    .key-stat-unit {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .why-line {
-      margin: 0;
-      font-size: 1rem; /* >= 16px requirement */
-      line-height: 1.42;
-      color: var(--text-muted);
-    }
-
-    /* Project visual frame: scales down cleanly without cropping */
-    .media-frame {
-      width: 100%;
-      height: clamp(104px, 18svh, 170px);
-      background: #060809;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .media-frame img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-    }
-
-    /* EndraEcho terminal-bubble visual (no cropped photo, crisp custom illustration) */
-    .echo-visual {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .echo-bubble-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(57, 255, 136, 0.08);
-      border: 1px solid var(--border-accent);
-      border-radius: 10px;
-      padding: 6px 10px;
-      color: var(--text);
-    }
-
-    .echo-bubble-tag {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Tech chips */
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .chip {
-      font-family: var(--mono);
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      padding: 2px 7px;
-      border-radius: 6px;
-      max-width: 100%;
-    }
-
-    /* Footer row of front card: links + flip hint */
-    .card-bottom {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      color: var(--bg);
-      background: var(--accent);
-      padding: 6px 12px;
-      border-radius: 999px;
-      transition: transform 150ms ease, filter 150ms ease;
-    }
-
-    .link-btn.secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .link-btn:hover,
-    .link-btn:focus-visible {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .flip-hint {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-    }
-
-    .flip-hint-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(57, 255, 136, 0.1);
-      border: 1px dashed rgba(57, 255, 136, 0.45);
-      font-size: 0.72rem;
-      white-space: nowrap;
-      max-width: 100%;
-    }
-
-    /* ==================== CARD BACK (FIRST PROMPT) ==================== */
-    .back-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .back-label {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
-    .terminal-box {
-      flex: 1;
-      min-height: 0;
-      background: #050708;
-      border: 1px solid var(--border-accent);
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 13px;
-      background: #0D1215;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--text-soft);
-    }
-
-    .terminal-dots {
-      display: inline-flex;
-      gap: 6px;
-    }
-
-    .terminal-dots span {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .terminal-dots span:first-child {
-      background: var(--accent);
-    }
-
-    .terminal-body {
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-family: var(--mono);
-    }
-
-    .terminal-cmd {
-      font-size: 0.85rem;
-      color: var(--accent);
-    }
-
-    .prompt-quote {
-      margin: 0;
-      font-size: 1rem; /* >= 16px */
-      line-height: 1.55;
-      color: var(--text);
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-    }
-
-    /* ==================== CLOSING SECTION ==================== */
-    .closing-wrap {
-      gap: 18px;
-      text-align: left;
-    }
-
-    .closing-title {
-      margin: 0;
-      font-size: clamp(2rem, 8vw, 4rem);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-    }
-
-    .closing-box {
-      background: var(--surface);
-      border: 1px solid var(--border-accent);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 0 40px rgba(57, 255, 136, 0.08);
-    }
-
-    .closing-box-label {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .closing-2027 {
-      margin: 0;
-      font-size: clamp(1.05rem, 3.8vw, 1.35rem);
-      line-height: 1.5;
-      color: var(--text);
-    }
-
-    .closing-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .challenge-footer {
-      margin-top: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* ==================== DESKTOP ENHANCEMENTS ==================== */
-    @media (min-width: 760px) {
-      .snap-section {
-        padding: 36px 28px;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .project-section .section-inner {
-        padding-left: 42px;
-      }
-
-      .project-section .section-inner::before {
-        left: 11px;
-      }
-
-      .git-node {
-        left: 3px;
-        width: 18px;
-        height: 18px;
-      }
-
-      .flip-scene {
-        height: min(76svh, 580px);
-      }
-
-      .card-face {
-        padding: 26px 28px;
-        gap: 14px;
-      }
-
-      .card-body-layout.has-media {
-        display: grid;
-        grid-template-columns: 1.25fr 0.95fr;
-        gap: 24px;
-        align-items: center;
-      }
-
-      .media-frame {
-        height: 100%;
-        min-height: 240px;
-        max-height: 330px;
-        padding: 12px;
-      }
-
-      .card-bottom {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .why-line {
-        font-size: 1.05rem;
-        line-height: 1.55;
-      }
-    }
-
-    /* Compact phone height guard (e.g. shorter mobile viewports) */
-    @media (max-height: 700px) and (max-width: 759px) {
-      .flip-scene {
-        height: 87svh;
-      }
-      .media-frame {
-        height: 92px;
-      }
-      .why-line {
-        font-size: 1rem;
-        line-height: 1.34;
-      }
-    }
-
-    /* ===== Small-phone fixes (360px Android, iPhone SE) ===== */
-    .flip-hint {
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .flip-hint-pill {
-      white-space: normal;
-    }
-
-    @media (max-width: 759px) {
-      /* Never squeeze content on top of other content: the card scrolls instead */
-      .card-body-layout {
-        flex: 1 0 auto;
-      }
-      .snap-section {
-        padding: 24px 10px 14px;
-      }
-      .card-face {
-        padding: 13px;
-        gap: 7px;
-      }
-      .title-metric-row {
-        gap: 4px 12px;
-      }
-    }
-
-    @media (max-width: 759px) and (max-height: 820px) {
-      .flip-scene {
-        height: 88svh;
-      }
-      .media-frame {
-        height: 86px;
-      }
-      .chips-row {
-        gap: 4px;
-      }
-      .chip {
-        font-size: 0.7rem;
-        padding: 1px 6px;
-      }
-      .card-bottom {
-        gap: 6px;
-        padding-top: 5px;
-      }
-      .link-btn {
-        padding: 5px 11px;
-      }
-      .echo-visual {
-        gap: 4px;
-        padding: 2px 6px;
-        font-size: 0.72rem;
-      }
-      .echo-bubble-row {
-        padding: 3px 8px;
-        border-radius: 8px;
-      }
-    }
-
-    /* Respect prefers-reduced-motion */
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      .cursor,
-      .scroll-arrow {
-        animation: none;
-      }
-      .flip-card {
-        transition: none;
-      }
-      .progress-fill,
-      .link-btn,
-      .scroll-cue {
-        transition: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div>
@@ -989,12 +34,12 @@
   </div>
 
   <div class="section-pill" aria-hidden="true">
-    <strong id="sectionIndex">01</strong> / <span id="sectionTotal">09</span>
+    <strong id="sectionIndex">01</strong> / <span id="sectionTotal">13</span>
   </div>
 
   <main id="storyMain">
     <!-- ==================== 1. OPENING SCREEN ==================== -->
-    <section class="snap-section hero-section is-visible" data-section="0" aria-label="2026 Overview">
+    <section class="snap-section hero-section is-visible" aria-label="2026 Overview">
       <div class="section-inner hero-wrap">
         <div class="hero-top reveal">
           <img class="avatar" src="./assets/profile.png" alt="Vijendra Kumar" width="60" height="60" />
@@ -1009,7 +54,7 @@
         </h1>
 
         <p class="hero-tagline reveal">
-          Software Engineer | Backend Specialist | AI &amp; Web Developer
+          Senior Software Engineer | Backend Specialist | AI &amp; Web Developer
         </p>
 
         <div class="hero-ai-row reveal">
@@ -1018,14 +63,14 @@
           <span class="ai-pill">Gemini</span>
           <span class="ai-pill">Antigravity</span>
           <span class="ai-pill">ChatGPT</span>
-          <span class="ai-pill">Blackbox</span>
+                    <span class="ai-pill">GitHub Copilot</span>
         </div>
 
         <div class="stats-grid reveal">
           <div class="stat-card">
             <div class="stat-value" data-count="17">17</div>
             <div class="stat-label">Projects Shipped</div>
-            <div class="stat-sub">incl. OmniChat &amp; DevFreeStack</div>
+            <div class="stat-sub">7 highlights + 10 more below</div>
           </div>
           <div class="stat-card">
             <div class="stat-value" data-count="10">10</div>
@@ -1038,9 +83,9 @@
             <div class="stat-sub">1 prod · 1 alpha · 2 internal</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value" data-count="1520">1,520</div>
-            <div class="stat-label">Git Commits</div>
-            <div class="stat-sub">across personal 2026 repos</div>
+            <div class="stat-value" data-count="1523">1,523</div>
+            <div class="stat-label">GitHub Contributions</div>
+            <div class="stat-sub">personal, plus 395 work commits</div>
           </div>
         </div>
 
@@ -1051,8 +96,110 @@
       </div>
     </section>
 
+    <!-- ==================== YEAR AT A GLANCE ==================== -->
+    <section class="snap-section timeline-section" aria-label="2026 at a glance">
+      <div class="section-inner timeline-wrap">
+        <div class="hero-eyebrow reveal">$ git log --all --author=vijendra --since=2026-01-01</div>
+        <h2 class="section-title reveal">2026 at a glance</h2>
+        <p class="section-lede reveal">Personal projects on GitHub, my day job on Bitbucket. Tap a month or a series.</p>
+        <div class="commit-legend reveal" role="group" aria-label="Show or hide a series">
+          <button type="button" class="legend-item legend-toggle" data-series="personal" aria-pressed="true"><span class="legend-dot personal"></span>Personal <strong>1,523</strong> <span class="legend-src">GitHub contributions · 26 repos</span></button>
+          <button type="button" class="legend-item legend-toggle" data-series="work" aria-pressed="true"><span class="legend-dot work"></span>Work <strong>395</strong> <span class="legend-src">Bitbucket commits · 11 repos</span></button>
+          <span class="legend-item legend-total">Total <strong id="glanceTotal">1,918</strong></span>
+        </div>
+        <p class="month-detail reveal" id="monthDetail" aria-live="polite">Tap a month for details. Busiest: <strong>September</strong>, 673.</p>
+
+        <ol class="year-strip reveal" id="yearStrip" aria-label="Personal GitHub contributions and work commits by month. Select a month for details.">
+          <li class="month" style="--p:0.000;--w:0.033" tabindex="0" role="button" aria-pressed="false"
+              data-month="January" data-p="0" data-w="22" data-pr="0" data-wr="5">
+            <span class="month-head"><span class="month-name">Jan</span><span class="month-repos">5 repos<span class="sr-only"> (0 personal, 5 work)</span></span></span>
+            <span class="month-total">22</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">0<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">22<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.000;--w:0.046" tabindex="0" role="button" aria-pressed="false"
+              data-month="February" data-p="0" data-w="31" data-pr="0" data-wr="7">
+            <span class="month-head"><span class="month-name">Feb</span><span class="month-repos">7 repos<span class="sr-only"> (0 personal, 7 work)</span></span></span>
+            <span class="month-total">31</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">0<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">31<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.000;--w:0.022" tabindex="0" role="button" aria-pressed="false"
+              data-month="March" data-p="0" data-w="15" data-pr="0" data-wr="5">
+            <span class="month-head"><span class="month-name">Mar</span><span class="month-repos">5 repos<span class="sr-only"> (0 personal, 5 work)</span></span></span>
+            <span class="month-total">15</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">0<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">15<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.001;--w:0.119" tabindex="0" role="button" aria-pressed="false"
+              data-month="April" data-p="1" data-w="80" data-pr="0" data-wr="6">
+            <span class="month-head"><span class="month-name">Apr</span><span class="month-repos">6 repos<span class="sr-only"> (0 personal, 6 work)</span></span></span>
+            <span class="month-total">81</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">1<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">80<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.235;--w:0.012" tabindex="0" role="button" aria-pressed="false"
+              data-month="May" data-p="158" data-w="8" data-pr="4" data-wr="4">
+            <span class="month-head"><span class="month-name">May</span><span class="month-repos">8 repos<span class="sr-only"> (4 personal, 4 work)</span></span></span>
+            <span class="month-total">166</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">158<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">8<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.098;--w:0.045" tabindex="0" role="button" aria-pressed="false"
+              data-month="June" data-p="66" data-w="30" data-pr="7" data-wr="4">
+            <span class="month-head"><span class="month-name">Jun</span><span class="month-repos">11 repos<span class="sr-only"> (7 personal, 4 work)</span></span></span>
+            <span class="month-total">96</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">66<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">30<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.097;--w:0.071" tabindex="0" role="button" aria-pressed="false"
+              data-month="July" data-p="65" data-w="48" data-pr="8" data-wr="8">
+            <span class="month-head"><span class="month-name">Jul</span><span class="month-repos">16 repos<span class="sr-only"> (8 personal, 8 work)</span></span></span>
+            <span class="month-total">113</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">65<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">48<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.068;--w:0.018" tabindex="0" role="button" aria-pressed="false"
+              data-month="August" data-p="46" data-w="12" data-pr="4" data-wr="4">
+            <span class="month-head"><span class="month-name">Aug</span><span class="month-repos">8 repos<span class="sr-only"> (4 personal, 4 work)</span></span></span>
+            <span class="month-total">58</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">46<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">12<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.906;--w:0.094" tabindex="0" role="button" aria-pressed="false"
+              data-month="September" data-p="610" data-w="63" data-pr="13" data-wr="6">
+            <span class="month-head"><span class="month-name">Sep</span><span class="month-repos">19 repos<span class="sr-only"> (13 personal, 6 work)</span></span></span>
+            <span class="month-total">673</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">610<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">63<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.710;--w:0.080" tabindex="0" role="button" aria-pressed="false"
+              data-month="October" data-p="478" data-w="54" data-pr="14" data-wr="5">
+            <span class="month-head"><span class="month-name">Oct</span><span class="month-repos">19 repos<span class="sr-only"> (14 personal, 5 work)</span></span></span>
+            <span class="month-total">532</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">478<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">54<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month" style="--p:0.122;--w:0.036" tabindex="0" role="button" aria-pressed="false"
+              data-month="November" data-p="82" data-w="24" data-pr="10" data-wr="4">
+            <span class="month-head"><span class="month-name">Nov</span><span class="month-repos">14 repos<span class="sr-only"> (10 personal, 4 work)</span></span></span>
+            <span class="month-total">106</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">82<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">24<span class="sr-only"> work commits</span></span></span>
+          </li>
+          <li class="month is-now" style="--p:0.025;--w:0.012" tabindex="0" role="button" aria-pressed="false"
+              data-month="December so far" data-p="17" data-w="8" data-pr="3" data-wr="4">
+            <span class="month-head"><span class="month-name">Dec</span><span class="month-repos">7 repos<span class="sr-only"> (3 personal, 4 work)</span></span></span>
+            <span class="month-total">25</span>
+            <span class="commit-bar" aria-hidden="true"><span class="bar-personal"></span><span class="bar-work"></span></span>
+            <span class="month-split"><span class="sp">17<span class="sr-only"> personal GitHub contributions</span></span> · <span class="sw">8<span class="sr-only"> work commits</span></span></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ==================== 2. CHHAKKADI (MAY 2026) ==================== -->
-    <section class="snap-section project-section is-first-project" data-section="1" aria-label="Chhakkadi">
+    <section class="snap-section project-section is-first-project" id="chhakkadi" aria-label="Chhakkadi">
       <div class="section-inner">
         <span class="git-node" aria-hidden="true"></span>
         <div class="flip-scene reveal">
@@ -1114,6 +261,14 @@
                 <div class="terminal-body">
                   <div class="terminal-cmd">$ prompt --project="Chhakkadi" --month="2026-05"</div>
                   <p class="prompt-quote">“Plan the 6-player Chhakkadi regional card game rules first and build a small working multiplayer prototype with private rooms and bot players.”</p>
+                  <div class="terminal-cmd">$ cat chhakkadi-rules.txt | head</div>
+                  <ul class="rules-summary">
+                    <li>6 players, 2 teams of 3 in alternate seats</li>
+                    <li>48 cards (all 2s removed): 3 hidden, 3 visible, 2 private each</li>
+                    <li>Bid 6–8 or pass; the winner picks trump</li>
+                    <li>Hit −26 and you become Gulam; your opponent becomes Raja</li>
+                  </ul>
+                  <a class="link-btn rules-link" href="./chhakkadi-rules.html">Read all rules ↗</a>
                 </div>
               </div>
               <div class="flip-hint">
@@ -1127,7 +282,7 @@
     </section>
 
     <!-- ==================== 3. BLINDSHARE (SEP 2026) ==================== -->
-    <section class="snap-section project-section" data-section="2" aria-label="BlindShare">
+    <section class="snap-section project-section" id="blindshare" aria-label="BlindShare">
       <div class="section-inner">
         <span class="git-node" aria-hidden="true"></span>
         <div class="flip-scene reveal">
@@ -1201,7 +356,7 @@
     </section>
 
     <!-- ==================== 4. BLINDCHAT (SEP 2026) ==================== -->
-    <section class="snap-section project-section" data-section="3" aria-label="BlindChat">
+    <section class="snap-section project-section" id="blindchat" aria-label="BlindChat">
       <div class="section-inner">
         <span class="git-node" aria-hidden="true"></span>
         <div class="flip-scene reveal">
@@ -1277,7 +432,7 @@
     </section>
 
     <!-- ==================== 5. CRONDECK (SEP 2026) ==================== -->
-    <section class="snap-section project-section" data-section="4" aria-label="CronDeck">
+    <section class="snap-section project-section" id="crondeck" aria-label="CronDeck">
       <div class="section-inner">
         <span class="git-node" aria-hidden="true"></span>
         <div class="flip-scene reveal">
@@ -1351,7 +506,7 @@
     </section>
 
     <!-- ==================== 6. WISHLY (OCT 2026) ==================== -->
-    <section class="snap-section project-section" data-section="5" aria-label="Wishly">
+    <section class="snap-section project-section" id="wishly" aria-label="Wishly">
       <div class="section-inner">
         <span class="git-node" aria-hidden="true"></span>
         <div class="flip-scene reveal">
@@ -1427,7 +582,7 @@
     </section>
 
     <!-- ==================== 7. ENDRAECHO (OCT 2026) ==================== -->
-    <section class="snap-section project-section" data-section="6" aria-label="EndraEcho">
+    <section class="snap-section project-section" id="endraecho" aria-label="EndraEcho">
       <div class="section-inner">
         <span class="git-node" aria-hidden="true"></span>
         <div class="flip-scene reveal">
@@ -1513,7 +668,7 @@
     </section>
 
     <!-- ==================== 8. CLOSRPARTY (NOV 2026) ==================== -->
-    <section class="snap-section project-section is-last-project" data-section="7" aria-label="ClosrParty">
+    <section class="snap-section project-section is-last-project" id="closrparty" aria-label="ClosrParty">
       <div class="section-inner">
         <span class="git-node" aria-hidden="true"></span>
         <div class="flip-scene reveal">
@@ -1587,12 +742,221 @@
       </div>
     </section>
 
+    <!-- ==================== ALSO SHIPPED IN 2026 ==================== -->
+    <section class="snap-section also-section" id="also-shipped" aria-label="Also shipped in 2026">
+      <div class="section-inner also-wrap">
+        <div class="also-head reveal">
+          <div>
+            <div class="hero-eyebrow">$ ls ~/2026/also-shipped</div>
+            <h2 class="section-title">Also shipped in 2026</h2>
+            <p class="section-lede">Ten more personal builds shipped alongside the seven highlights.</p>
+          </div>
+          <span class="swipe-hint" aria-hidden="true">swipe →</span>
+        </div>
+
+        <ol class="also-grid reveal" aria-label="Ten more 2026 projects">
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">Zyvora</h3>
+              <span class="also-month">May</span>
+            </div>
+            <p class="also-desc">Jira-like multi-tenant SaaS project management with Kanban, sprints, and real-time sync.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://zyvora.endra.in" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a class="also-link" href="https://github.com/vijevira/zyvora" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">WatchTower</h3>
+              <span class="also-month">Jun</span>
+            </div>
+            <p class="also-desc">Monitors websites, RSS feeds, and JSON APIs with alerts to Discord, Slack, and Telegram.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://watchtower.endra.in" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a class="also-link" href="https://github.com/vijevira/WatchTower" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">Cuff the Bluff</h3>
+              <span class="also-month">Jun</span>
+            </div>
+            <p class="also-desc">Real-time multiplayer Liar's Dice for up to 15 players on Cloudflare Durable Objects.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://cuffthebluff.endra.in" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a class="also-link" href="https://github.com/vijevira/cuff-the-bluff" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">Splendor</h3>
+              <span class="also-month">Jun</span>
+            </div>
+            <p class="also-desc">Digital Splendor board game for 2–12 players with procedural SVG art and synthesized audio.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://splendor.endra.in" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a class="also-link" href="https://github.com/vijevira/Splendor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">DevFreeStack</h3>
+              <span class="also-month">Jun</span>
+            </div>
+            <p class="also-desc">Free web suite of developer tools and utilities.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://devfreestack.trio.us.ci/" target="_blank" rel="noopener noreferrer">Live ↗</a>
+            </div>
+          </li>
+
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">Cabo</h3>
+              <span class="also-month">Jul</span>
+            </div>
+            <p class="also-desc">Edge-native multiplayer Cabo card game for 2–15 players on Cloudflare Workers.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://cabo.endra.in" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a class="also-link" href="https://github.com/vijevira/carbo-card-game" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">BlindParty</h3>
+              <span class="also-month">Sep</span>
+            </div>
+            <p class="also-desc">Zero-persistence P2P watch party, video call, and chat over a WebRTC mesh.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://party.blindshare.in" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a class="also-link" href="https://github.com/vijevira/BlindParty" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">OmniChat</h3>
+              <span class="also-month">Oct</span>
+            </div>
+            <p class="also-desc">Serverless AI chat app to switch across Gemini, OpenAI, Anthropic, DeepSeek, Meta, xAI, and Mistral.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://chat.vijevira.in" target="_blank" rel="noopener noreferrer">Live ↗</a>
+              <a class="also-link" href="https://github.com/vijevira/llm-chat-app" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">EndraFocus</h3>
+              <span class="also-month">Oct</span>
+            </div>
+            <p class="also-desc">Android focus and distraction-management app in Play Store internal testing.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://github.com/vijevira/EndraFocus" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </li>
+
+          <li class="also-card">
+            <div class="also-card-top">
+              <h3 class="also-name">Endroid</h3>
+              <span class="also-month">Oct</span>
+            </div>
+            <p class="also-desc">Private Android supervision and remote device control platform with WebRTC relay.</p>
+            <div class="also-links">
+              <a class="also-link" href="https://github.com/vijevira/Endroid" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== AI WORKFLOW ==================== -->
+    <section class="snap-section workflow-section" aria-label="How I build with AI">
+      <div class="section-inner workflow-wrap">
+        <div class="hero-eyebrow reveal">$ cat workflow.md</div>
+        <h2 class="section-title reveal">How I build with AI</h2>
+
+        <ol class="workflow-steps reveal">
+          <li class="workflow-step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Plan</h3>
+              <p>Gemini researches the idea and writes the plan. ChatGPT did this for CronDeck.</p>
+            </div>
+          </li>
+          <li class="workflow-step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Build</h3>
+              <p>Claude, Claude Code and Antigravity turn the plan into working code.</p>
+            </div>
+          </li>
+          <li class="workflow-step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Review</h3>
+              <p>GitHub Copilot reviews the code, and autocompletes it as I type in VS Code.</p>
+            </div>
+          </li>
+          <li class="workflow-step">
+            <span class="step-num">04</span>
+            <div>
+              <h3>Ship</h3>
+              <p>Live on Cloudflare, Deno and Vercel, and on the Play Store through Capacitor.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="tool-usage reveal" aria-label="AI tools used across the 7 highlights">
+          <div class="tool-usage-label">Tools used across the 7 highlights</div>
+          <div class="tool-row"><span class="tool-name">Claude</span><span class="tool-bar"><span style="--n:5"></span></span><span class="tool-count">5</span></div>
+          <div class="tool-row"><span class="tool-name">Antigravity</span><span class="tool-bar"><span style="--n:4"></span></span><span class="tool-count">4</span></div>
+          <div class="tool-row"><span class="tool-name">Gemini</span><span class="tool-bar"><span style="--n:3"></span></span><span class="tool-count">3</span></div>
+          <div class="tool-row"><span class="tool-name">ChatGPT</span><span class="tool-bar"><span style="--n:1"></span></span><span class="tool-count">1</span></div>
+          <div class="tool-note">+ GitHub Copilot for code review and VS Code autocomplete</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ME ==================== -->
+    <section class="snap-section about-section" id="about" aria-label="About me">
+      <div class="section-inner about-wrap">
+        <div class="hero-eyebrow reveal">$ whoami</div>
+        <h2 class="section-title reveal">About me</h2>
+
+        <div class="about-card reveal">
+          <div class="about-identity">
+            <img class="about-avatar" src="./assets/profile.png" alt="Vijendra Kumar" width="76" height="76" />
+            <div class="about-id-copy">
+              <h3 class="about-name">Vijendra Kumar</h3>
+              <p class="about-tagline">Senior Software Engineer | Backend Specialist | AI &amp; Web Developer</p>
+            </div>
+          </div>
+
+          <p class="about-bio">
+            Senior Software Engineer at Apsona in Bangalore, previously building real-time banking payment systems (SEPA, SWIFT, QCBIP). Outside of work, I build multiplayer games, privacy-first P2P tools, and AI-assisted apps to solve everyday problems for myself and my friends.
+          </p>
+
+          <div class="about-links">
+            <a class="link-btn" href="https://www.linkedin.com/in/vijevira" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="link-btn secondary" href="https://vijevira.in" target="_blank" rel="noopener noreferrer">vijevira.in ↗</a>
+            <a class="link-btn secondary" href="https://github.com/vijevira" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== 9. CLOSING SCREEN ==================== -->
-    <section class="snap-section closing-section" data-section="8" aria-label="2027 Outlook and Footer">
+    <section class="snap-section closing-section" aria-label="2027 Outlook and Footer">
       <div class="section-inner closing-wrap">
         <div class="hero-eyebrow reveal">$ git tag v2026.12 -m "shipped"</div>
         <h2 class="closing-title reveal">
-          Thanks for scrolling through my <span class="accent-word" style="color: var(--accent);">2026</span><span class="cursor" aria-hidden="true"></span>
+          Thanks for scrolling through my <span class="accent-word">2026</span><span class="cursor" aria-hidden="true"></span>
         </h2>
 
         <div class="closing-box reveal">
@@ -1603,148 +967,16 @@
         </div>
 
         <div class="closing-actions reveal">
-          <a class="link-btn" href="https://vijevira.in" target="_blank" rel="noopener noreferrer">vijevira.in ↗</a>
-          <a class="link-btn secondary" href="https://github.com/vijevira" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="link-btn secondary" href="https://chat.vijevira.in" target="_blank" rel="noopener noreferrer">OmniChat ↗</a>
           <button type="button" class="link-btn secondary" id="backToTopBtn">↑ Back to top</button>
         </div>
 
         <footer class="challenge-footer reveal">
-          Built with AI (Claude, Gemini &amp; Antigravity) for Handshake's Year in Review challenge.
+          Built with AI (Claude, Gemini, Antigravity, ChatGPT &amp; GitHub Copilot) for Handshake's Year in Review challenge.
         </footer>
       </div>
     </section>
   </main>
 
-  <script>
-    (function () {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const sections = Array.from(document.querySelectorAll('.snap-section'));
-      const progressFill = document.getElementById('progressFill');
-      const progressTrack = document.querySelector('.progress-track');
-      const sectionIndexEl = document.getElementById('sectionIndex');
-      const sectionTotalEl = document.getElementById('sectionTotal');
-
-      sectionTotalEl.textContent = String(sections.length).padStart(2, '0');
-
-      // Progress bar calculation
-      function updateProgress() {
-        const doc = document.documentElement;
-        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
-        progressFill.style.width = pct.toFixed(1) + '%';
-        progressTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
-      }
-
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      window.addEventListener('resize', updateProgress, { passive: true });
-      updateProgress();
-
-      // Animated stat counters on opening screen
-      const statEls = Array.from(document.querySelectorAll('.stat-value[data-count]'));
-      let statsAnimated = false;
-
-      function animateCounters() {
-        if (statsAnimated) return;
-        statsAnimated = true;
-
-        statEls.forEach((el) => {
-          const target = Number(el.dataset.count || 0);
-          if (reducedMotion || !Number.isFinite(target)) {
-            el.textContent = target.toLocaleString('en-US');
-            return;
-          }
-          const duration = 900;
-          const start = performance.now();
-          function step(now) {
-            const t = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - t, 3);
-            const val = Math.round(target * eased);
-            el.textContent = val.toLocaleString('en-US');
-            if (t < 1) {
-              requestAnimationFrame(step);
-            } else {
-              el.textContent = target.toLocaleString('en-US');
-            }
-          }
-          requestAnimationFrame(step);
-        });
-      }
-
-      // Section entrance + active section indicator
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
-              entry.target.classList.add('is-visible');
-              const idx = Number(entry.target.dataset.section || 0) + 1;
-              sectionIndexEl.textContent = String(idx).padStart(2, '0');
-              if (idx === 1) animateCounters();
-            }
-          });
-        },
-        { threshold: [0.45, 0.7] }
-      );
-
-      sections.forEach((sec) => observer.observe(sec));
-      animateCounters();
-
-      // 3D Flip card interaction (tap/click + Enter/Space + aria-pressed + inert links)
-      const flipCards = Array.from(document.querySelectorAll('.flip-card'));
-
-      function setCardFlipped(card, flipped) {
-        card.classList.toggle('is-flipped', flipped);
-        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-
-        const front = card.querySelector('.card-front');
-        const back = card.querySelector('.card-back');
-        if (front && back) {
-          front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
-          back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
-          front.querySelectorAll('a, button').forEach((node) => {
-            node.tabIndex = flipped ? -1 : 0;
-          });
-        }
-      }
-
-      flipCards.forEach((card) => {
-        // Prevent link clicks inside front card from flipping the card
-        card.querySelectorAll('a').forEach((link) => {
-          link.addEventListener('click', (e) => e.stopPropagation());
-          link.addEventListener('keydown', (e) => e.stopPropagation());
-        });
-
-        card.addEventListener('click', () => {
-          const isFlipped = card.classList.contains('is-flipped');
-          setCardFlipped(card, !isFlipped);
-        });
-
-        card.addEventListener('keydown', (e) => {
-          if (e.target !== card) return;
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            const isFlipped = card.classList.contains('is-flipped');
-            setCardFlipped(card, !isFlipped);
-          }
-        });
-      });
-
-      // Scroll helper buttons
-      const startBtn = document.getElementById('startStoryBtn');
-      const backToTopBtn = document.getElementById('backToTopBtn');
-
-      if (startBtn && sections[1]) {
-        startBtn.addEventListener('click', () => {
-          sections[1].scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-        });
-      }
-
-      if (backToTopBtn && sections[0]) {
-        backToTopBtn.addEventListener('click', () => {
-          sections[0].scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-        });
-      }
-    })();
-  </script>
+  <script src="./js/main.js" defer></script>
 </body>
 </html>
