@@ -25,9 +25,25 @@
   <link rel="icon" type="image/png" href="./assets/profile.png" />
 
   <link rel="stylesheet" href="./css/styles.css" />
-  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script>
+    (function (d) {
+      d.classList.replace("no-js", "js");
+      // Boot sequence on every load/refresh, except for reduced motion or a deep link to a section
+      try {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) d.classList.add("boot");
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
 </head>
 <body>
+  <!-- First-load boot sequence (typed terminal), removed by script; hidden without JS -->
+  <div class="boot-overlay" id="bootOverlay" aria-hidden="true">
+    <div class="boot-term">
+      <div class="boot-lines" id="bootLines"></div>
+      <div class="boot-skip">tap or press any key to skip</div>
+    </div>
+  </div>
+
   <div class="grid-bg" aria-hidden="true"></div>
 
   <div class="progress-track" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -806,10 +822,9 @@
             <h2 class="section-title">Also shipped in 2026</h2>
             <p class="section-lede">Ten more personal builds shipped alongside the seven highlights.</p>
           </div>
-          <span class="swipe-hint" aria-hidden="true">swipe →</span>
         </div>
 
-        <ol class="also-grid reveal" aria-label="Ten more 2026 projects">
+        <ol class="also-grid reveal" id="alsoGrid" aria-label="Ten more 2026 projects">
           <li class="also-card">
             <div class="also-card-top">
               <h3 class="also-name">Zyvora</h3>
@@ -927,6 +942,7 @@
             </div>
           </li>
         </ol>
+        <button type="button" class="also-more reveal" id="alsoMore" aria-expanded="false" aria-controls="alsoGrid">Show 6 more <span aria-hidden="true">↓</span></button>
       </div>
     </section>
 

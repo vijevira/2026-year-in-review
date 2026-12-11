@@ -3533,3 +3533,195 @@ html.no-snap {
     display: inline;
   }
 }
+
+/* ==================== FIRST-LOAD BOOT SEQUENCE ==================== */
+.boot-overlay {
+  display: none;
+}
+
+.boot .boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--bg);
+  padding: 30svh 20px 20px;
+  /* Failsafe: if the script never runs, get out of the way after 6s */
+  animation: boot-failsafe 0s linear 10s forwards;
+}
+
+.boot-overlay.is-leaving {
+  animation: boot-leave 420ms cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+@keyframes boot-leave {
+  to { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes boot-failsafe {
+  to { visibility: hidden; opacity: 0; }
+}
+
+.boot-term {
+  width: min(560px, 100%);
+  font-family: var(--mono);
+  font-size: clamp(0.78rem, 2.6vw, 0.95rem);
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.boot-lines > div {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.boot-lines .b-cmd {
+  color: var(--text);
+}
+
+.boot-lines .b-cmd::before {
+  content: "$ ";
+  color: var(--accent);
+}
+
+.boot-lines .b-ok {
+  color: var(--accent);
+}
+
+.boot-lines .b-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  vertical-align: -0.18em;
+  margin-left: 1px;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+.boot-skip {
+  margin-top: 18px;
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  opacity: 0;
+  animation: boot-hint 400ms ease 700ms forwards;
+}
+
+@keyframes boot-hint {
+  to { opacity: 1; }
+}
+
+/* Opening screen pieces stay hidden until the build sequence reveals them */
+.boot .hero-section .hero-top .avatar,
+.boot .hero-section .hero-kicker,
+.boot .hero-section .hero-ai-row > *,
+.boot .hero-section .stat-card,
+.boot .hero-section .hero-actions {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: boot-failsafe-in 0s linear 10s forwards;
+}
+
+.boot .hero-section .hero-eyebrow,
+.boot .hero-section .hero-title,
+.boot .hero-section .hero-tagline {
+  visibility: hidden;
+  animation: boot-failsafe-show 0s linear 10s forwards;
+}
+
+.hero-section .is-in {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  transition: opacity 380ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes boot-failsafe-in {
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes boot-failsafe-show {
+  to { visibility: visible; }
+}
+
+/* Typing caret used while the opening screen types itself */
+.type-on::after {
+  content: "";
+  display: inline-block;
+  width: 0.5ch;
+  height: 0.95em;
+  margin-left: 2px;
+  vertical-align: -0.1em;
+  background: var(--accent);
+  animation: blink 0.9s steps(1) infinite;
+}
+
+.hero-title.type-on::after {
+  display: none; /* the title already has its own cursor */
+}
+
+/* The preview frame is its own control: tap to pause / resume the demo */
+.card-front .media-frame {
+  cursor: pointer;
+}
+
+.is-demo-paused .demo-badge {
+  color: var(--text-muted);
+}
+
+.is-demo-paused .demo-badge::after {
+  content: "❚❚ paused · tap to play";
+}
+
+/* ==================== ALSO SHIPPED: phones get a vertical grid + "Show more" (no sideways scrolling) ==================== */
+.also-more {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .snap-section.also-section {
+    height: auto;
+    padding-top: 40px;
+    padding-bottom: 28px;
+  }
+  .also-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-auto-columns: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+  .also-card {
+    scroll-snap-align: none;
+  }
+  .also-grid:not(.is-expanded) .also-card:nth-child(n + 5) {
+    display: none;
+  }
+  .also-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: center;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+  .also-more:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .also-grid.is-expanded .also-card:nth-child(n + 5) {
+    animation: about-item-in 380ms ease both;
+  }
+  .swipe-hint {
+    display: none;
+  }
+}

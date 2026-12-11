@@ -52,6 +52,8 @@
     });
   }
 
+  window.__yirCounters = animateCounters; // the boot sequence starts the counters when the cards appear
+
   // Section entrance + active section indicator
   const observer = new IntersectionObserver(
     (entries) => {
@@ -60,7 +62,7 @@
           entry.target.classList.add('is-visible');
           const idx = sections.indexOf(entry.target) + 1;
           sectionIndexEl.textContent = String(idx).padStart(2, '0');
-          if (idx === 1) animateCounters();
+          if (idx === 1 && !document.documentElement.classList.contains('boot')) animateCounters();
         }
       });
     },
@@ -100,7 +102,9 @@
       link.addEventListener('keydown', (e) => e.stopPropagation());
     });
 
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
+      // Taps on the demo preview control the demo, they don't flip the card
+      if (e.target.closest && e.target.closest('.card-front .media-frame')) return;
       const isFlipped = card.classList.contains('is-flipped');
       setCardFlipped(card, !isFlipped);
     });
@@ -189,7 +193,7 @@
 
     // Opening screen: staggered intro on load
     const hero = document.querySelector('.hero-section');
-    if (hero) {
+    if (hero && !document.documentElement.classList.contains('boot')) {
       const tl = gsap.timeline({ defaults: { ease, duration: 0.8 } });
       tl.from(hero.querySelector('.hero-top'), { y: 20, opacity: 0 })
         .from(hero.querySelector('.hero-title'), { y: 34, opacity: 0 }, '-=0.55')
@@ -499,14 +503,26 @@
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const scenes = Array.from(document.querySelectorAll('.project-section .flip-scene'))
     .filter((el) => el.querySelector('.demo'));
-  const state = new Map(scenes.map((el) => [el, { hover: false, visible: false }]));
+  const state = new Map(scenes.map((el) => [el, { hover: false, visible: false, paused: false }]));
 
   function update(el) {
     const s = state.get(el);
     const storyOn = document.documentElement.classList.contains('story-on');
-    const play = s.hover || ((!canHover || storyOn) && s.visible);
+    const play = !s.paused && (s.hover || ((!canHover || storyOn) && s.visible));
     el.classList.toggle('is-playing', play);
+    el.classList.toggle('is-demo-paused', s.paused);
   }
+
+  // Tapping the preview pauses or resumes its demo
+  scenes.forEach((el) => {
+    const frame = el.querySelector('.card-front .media-frame');
+    if (!frame) return;
+    frame.addEventListener('click', () => {
+      const s = state.get(el);
+      s.paused = !s.paused;
+      update(el);
+    });
+  });
 
   scenes.forEach((el) => {
     el.addEventListener('mouseenter', () => { state.get(el).hover = true; update(el); });
@@ -588,4 +604,160 @@
     last = performance.now();
     raf = requestAnimationFrame(loop);
   }
+})();
+
+// ==================== FIRST-LOAD BOOT SEQUENCE ====================
+// A short typed terminal intro, then the opening screen types and pops in piece by piece.
+// Any click, tap, key or scroll skips to the end.
+(function () {
+  const root = document.documentElement;
+  if (!root.classList.contains('boot')) return;
+
+  const overlay = document.getElementById('bootOverlay');
+  const linesEl = document.getElementById('bootLines');
+  const hero = document.querySelector('.hero-section');
+  if (!overlay || !linesEl || !hero) { root.classList.remove('boot'); return; }
+
+  let skipped = false;
+  const wait = (ms) => new Promise((r) => setTimeout(r, skipped ? 0 : ms));
+
+  // Time-based typing, so a busy phone types at the same pace (it just shows fewer frames)
+  async function type(node, text, cps) {
+    const start = performance.now();
+    for (;;) {
+      if (skipped) break;
+      const n = Math.min(text.length, Math.ceil(((performance.now() - start) / 1000) * cps));
+      node.textContent = text.slice(0, n);
+      if (n >= text.length) break;
+      await new Promise((r) => setTimeout(r, 16));
+    }
+    node.textContent = text;
+  }
+
+  function line(cls) {
+    const el = document.createElement('div');
+    if (cls) el.className = cls;
+    linesEl.appendChild(el);
+    return el;
+  }
+
+  const caret = document.createElement('span');
+  caret.className = 'b-caret';
+
+  async function runBoot() {
+    const script = [
+      { cmd: 'ssh vijevira@2026' },
+      { out: 'connected · Bangalore, IN', ok: true },
+      { cmd: 'git log --year=2026 --stat' },
+      { task: 'loading 17 projects' },
+      { task: 'counting 1,925 commits & contributions' },
+      { cmd: './play --year 2026' },
+    ];
+    for (const item of script) {
+      if (item.cmd) {
+        const el = line('b-cmd');
+        const t = document.createTextNode('');
+        el.append(t, caret);
+        await type(t, item.cmd, 95);
+        await wait(70);
+      } else if (item.out) {
+        const el = line(item.ok ? 'b-ok' : '');
+        el.textContent = item.out;
+        await wait(70);
+      } else if (item.task) {
+        const el = line();
+        const t = document.createTextNode('  ' + item.task + ' ');
+        const dots = document.createTextNode('');
+        const done = document.createElement('span');
+        done.className = 'b-ok';
+        el.append(t, dots, done);
+        for (let k = 1; k <= 3; k++) { dots.textContent = '.'.repeat(k); await wait(40); }
+        done.textContent = ' done';
+        await wait(50);
+      }
+    }
+    await wait(160);
+    overlay.classList.add('is-leaving');
+    await new Promise((r) => setTimeout(r, skipped ? 0 : 420));
+    overlay.remove();
+  }
+
+  // Blank every text node inside an element, returning a function that types it back in order
+  function prepTyping(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      if (n.textContent.trim()) nodes.push([n, n.textContent]);
+    }
+    nodes.forEach(([node]) => { node.textContent = ''; });
+    return async (cps) => {
+      for (const [node, text] of nodes) await type(node, text, cps);
+    };
+  }
+
+  const show = (el) => el && el.classList.add('is-in');
+
+  async function buildHero() {
+    hero.setAttribute('aria-busy', 'true');
+    const eyebrow = hero.querySelector('.hero-top .hero-eyebrow');
+    const title = hero.querySelector('.hero-title');
+    const tagline = hero.querySelector('.hero-tagline');
+    const typeEyebrow = eyebrow ? prepTyping(eyebrow) : null;
+    const typeTitle = title ? prepTyping(title) : null;
+    const typeTagline = tagline ? prepTyping(tagline) : null;
+    return async () => {
+      show(hero.querySelector('.hero-top .avatar'));
+      if (eyebrow) { show(eyebrow); eyebrow.classList.add('type-on'); await typeEyebrow(110); eyebrow.classList.remove('type-on'); }
+      show(hero.querySelector('.hero-kicker'));
+      await wait(60);
+      if (title) { show(title); title.classList.add('type-on'); await typeTitle(38); title.classList.remove('type-on'); }
+      await wait(60);
+      if (tagline) { show(tagline); tagline.classList.add('type-on'); await typeTagline(140); tagline.classList.remove('type-on'); }
+      for (const pill of hero.querySelectorAll('.hero-ai-row > *')) { show(pill); await wait(35); }
+      const cards = hero.querySelectorAll('.stat-card');
+      if (window.__yirCounters) window.__yirCounters();
+      for (const card of cards) { show(card); await wait(65); }
+      show(hero.querySelector('.hero-actions'));
+      await wait(300);
+      // Hand the page back: drop the boot state and the temporary reveal classes
+      root.classList.remove('boot');
+      hero.querySelectorAll('.is-in').forEach((el) => el.classList.remove('is-in'));
+      hero.removeAttribute('aria-busy');
+    };
+  }
+
+  function skip() {
+    if (skipped) return;
+    skipped = true;
+  }
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) =>
+    window.addEventListener(ev, skip, { passive: true, once: true }));
+
+  (async () => {
+    window.scrollTo(0, 0);
+    const play = await buildHero(); // blank the hero text before the overlay lifts
+    await runBoot();
+    await play();
+  })().catch(() => {
+    overlay.remove();
+    root.classList.remove('boot');
+  });
+})();
+
+// ==================== ALSO SHIPPED: "Show more" on phones ====================
+(function () {
+  const grid = document.getElementById('alsoGrid');
+  const btn = document.getElementById('alsoMore');
+  if (!grid || !btn) return;
+  const hiddenCount = Math.max(0, grid.children.length - 4);
+  btn.firstChild.textContent = `Show ${hiddenCount} more `;
+  btn.addEventListener('click', () => {
+    const open = !grid.classList.contains('is-expanded');
+    grid.classList.toggle('is-expanded', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.firstChild.textContent = open ? 'Show less ' : `Show ${hiddenCount} more `;
+    btn.lastChild.textContent = open ? '↑' : '↓';
+    if (!open) document.getElementById('also-shipped').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 })();
