@@ -570,3 +570,67 @@
   new MutationObserver(() => scenes.forEach(update))
     .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 })();
+
+// ==================== ABOUT: tabs that cycle on their own (pause on hover / focus / tap) ====================
+(function () {
+  const box = document.querySelector('.about-tabs');
+  if (!box) return;
+  const tabs = Array.from(box.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const timer = box.querySelector('.about-tab-timer span');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STEP = 5.5; // seconds per tab
+  let current = 0;
+  let elapsed = 0;
+  let visible = false;
+  let hold = false;      // pointer over or focus inside
+  let stopped = reduced; // a click on a tab stops auto-cycling for good
+  let last = 0;
+  let raf = 0;
+
+  function show(i, focus) {
+    current = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => {
+      const on = k === current;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+      panels[k].classList.toggle('is-active', on);
+    });
+    if (focus) tabs[current].focus();
+    elapsed = 0;
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (!stopped && visible && !hold) {
+      elapsed += dt;
+      if (elapsed >= STEP) show(current + 1, false);
+    }
+    if (timer) timer.style.width = stopped ? '0%' : `${Math.min(100, (elapsed / STEP) * 100)}%`;
+    raf = requestAnimationFrame(loop);
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { stopped = true; show(i, false); });
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stopped = true;
+        show(current + (e.key === 'ArrowRight' ? 1 : -1), true);
+      }
+    });
+  });
+  box.addEventListener('mouseenter', () => { hold = true; });
+  box.addEventListener('mouseleave', () => { hold = false; });
+  box.addEventListener('focusin', () => { hold = true; });
+  box.addEventListener('focusout', () => { hold = false; });
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(box);
+  show(0, false);
+  if (!reduced) {
+    last = performance.now();
+    raf = requestAnimationFrame(loop);
+  }
+})();
