@@ -136,45 +136,15 @@
 (function () {
   const strip = document.getElementById('yearStrip');
   const detail = document.getElementById('monthDetail');
-  const totalEl = document.getElementById('glanceTotal');
   if (!strip || !detail) return;
 
   const months = Array.from(strip.querySelectorAll('.month'));
-  const toggles = Array.from(document.querySelectorAll('.legend-toggle'));
-  const show = { personal: true, work: true };
+  const fmt = (n) => Number(n).toLocaleString('en-US');
   let selected = null;
-  const fmt = (n) => n.toLocaleString('en-US');
-
-  function visibleSum(m) {
-    return (show.personal ? Number(m.dataset.p) : 0) + (show.work ? Number(m.dataset.w) : 0);
-  }
-
-  // Rescale bars and totals to whichever series are switched on
-  function render() {
-    const max = Math.max(1, ...months.map(visibleSum));
-    let grand = 0;
-    months.forEach((m) => {
-      const p = show.personal ? Number(m.dataset.p) : 0;
-      const w = show.work ? Number(m.dataset.w) : 0;
-      grand += p + w;
-      m.style.setProperty('--p', (p / max).toFixed(3));
-      m.style.setProperty('--w', (w / max).toFixed(3));
-      m.querySelector('.month-total').textContent = fmt(p + w);
-    });
-    if (totalEl) totalEl.textContent = fmt(grand);
-    strip.classList.toggle('hide-personal', !show.personal);
-    strip.classList.toggle('hide-work', !show.work);
-    if (selected) describe(selected);
-  }
 
   function describe(m) {
-    const p = Number(m.dataset.p), w = Number(m.dataset.w);
-    const pr = Number(m.dataset.pr), wr = Number(m.dataset.wr);
-    const parts = [];
-    if (show.personal) parts.push(`<span class="sp">${fmt(p)} personal</span> in ${pr} repo${pr === 1 ? '' : 's'}`);
-    if (show.work) parts.push(`<span class="sw">${fmt(w)} work</span> in ${wr} repo${wr === 1 ? '' : 's'}`);
-    detail.innerHTML = `<strong>${m.dataset.month}</strong> · ${fmt(visibleSum(m))} total` +
-      (parts.length ? ` · ${parts.join(' · ')}` : '');
+    const r = Number(m.dataset.repos);
+    detail.innerHTML = `<strong>${m.dataset.month}</strong> · ${fmt(m.dataset.total)} commits &amp; contributions · ${r} repo${r === 1 ? '' : 's'}`;
   }
 
   function select(m) {
@@ -199,22 +169,7 @@
     // Desktop: preview on hover, return to the selected month on leave
     m.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches) describe(m); });
     m.addEventListener('mouseleave', () => {
-      if (!window.matchMedia('(hover: hover)').matches) return;
-      if (selected) describe(selected);
-    });
-  });
-
-  toggles.forEach((t) => {
-    t.addEventListener('click', () => {
-      const key = t.dataset.series;
-      const other = key === 'personal' ? 'work' : 'personal';
-      // Never allow both off: switching off the last one switches the other back on
-      show[key] = !show[key];
-      if (!show[key] && !show[other]) {
-        show[other] = true;
-      }
-      toggles.forEach((x) => x.setAttribute('aria-pressed', String(show[x.dataset.series])));
-      render();
+      if (window.matchMedia('(hover: hover)').matches && selected) describe(selected);
     });
   });
 })();
