@@ -1934,3 +1934,90 @@ html.no-snap {
     transition: none;
   }
 }
+
+/* ==================== MOTION LAYER ==================== */
+/* No JavaScript: show everything (reveal animations need JS) */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* GSAP drives the entrances, so switch off the CSS reveal transition */
+.gsap-on .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Three.js hero canvas */
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero-canvas.is-ready {
+  opacity: 0.9;
+}
+
+.hero-section .section-inner {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 759px) {
+  .hero-canvas.is-ready {
+    opacity: 0.38;
+  }
+}
+
+/* Card tilt (desktop): the scene tilts as a whole, the flip still works inside it */
+@media (hover: hover) and (pointer: fine) {
+  .snap-section.project-section .flip-scene.reveal {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .snap-section.project-section .flip-scene.reveal.is-tilting {
+    transition: transform 120ms linear;
+  }
+  .project-section .card-front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(57, 255, 136, 0.09), transparent 45%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .project-section .flip-scene.is-tilting .card-front::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-canvas {
+    transition: none;
+  }
+  .project-section .flip-scene {
+    transform: none !important;
+  }
+}
+
+/* Keep the 3D graph away from the hero text on wide screens */
+@media (min-width: 760px) {
+  .hero-canvas {
+    -webkit-mask-image: linear-gradient(to right, transparent 18%, rgba(0, 0, 0, 0.55) 45%, #000 68%);
+    mask-image: linear-gradient(to right, transparent 18%, rgba(0, 0, 0, 0.55) 45%, #000 68%);
+  }
+}

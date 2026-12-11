@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,6 +25,7 @@
   <link rel="icon" type="image/png" href="./assets/profile.png" />
 
   <link rel="stylesheet" href="./css/styles.css" />
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div>
@@ -977,6 +978,8 @@
     </section>
   </main>
 
+  <script src="./js/vendor/gsap.min.js" defer></script>
+  <script src="./js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="./js/main.js" defer></script>
 </body>
 </html>

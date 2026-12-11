@@ -218,3 +218,112 @@
     });
   });
 })();
+
+// ==================== MOTION LAYER: GSAP + ScrollTrigger, Three.js hero, card tilt ====================
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // ---------- GSAP scroll animations ----------
+  if (window.gsap && window.ScrollTrigger && !reduced) {
+    const gsap = window.gsap;
+    gsap.registerPlugin(window.ScrollTrigger);
+    document.documentElement.classList.add('gsap-on');
+
+    const ease = 'power3.out';
+
+    // Opening screen: staggered intro on load
+    const hero = document.querySelector('.hero-section');
+    if (hero) {
+      const tl = gsap.timeline({ defaults: { ease, duration: 0.8 } });
+      tl.from(hero.querySelector('.hero-top'), { y: 20, opacity: 0 })
+        .from(hero.querySelector('.hero-title'), { y: 34, opacity: 0 }, '-=0.55')
+        .from(hero.querySelector('.hero-tagline'), { y: 20, opacity: 0 }, '-=0.55')
+        .from(hero.querySelectorAll('.hero-ai-row > *'), { y: 12, opacity: 0, stagger: 0.05, duration: 0.5 }, '-=0.5')
+        .from(hero.querySelectorAll('.stat-card'), { y: 28, opacity: 0, scale: 0.94, stagger: 0.08 }, '-=0.35')
+        .from(hero.querySelector('.scroll-cue'), { y: 10, opacity: 0, duration: 0.5 }, '-=0.3');
+    }
+
+    // Every other section: its pieces rise in when it enters
+    document.querySelectorAll('.snap-section:not(.hero-section)').forEach((sec) => {
+      const isProject = sec.classList.contains('project-section');
+      const items = Array.from(sec.querySelectorAll('.reveal')).filter((el) => !el.classList.contains('flip-scene'));
+      const tl = gsap.timeline({
+        defaults: { ease, duration: 0.75 },
+        scrollTrigger: { trigger: sec, start: 'top 72%', once: true },
+      });
+      if (items.length) tl.from(items, { y: 30, opacity: 0, stagger: 0.08 });
+
+      if (isProject) {
+        const scene = sec.querySelector('.flip-scene');
+        const node = sec.querySelector('.git-node');
+        tl.from(scene, {
+          y: 70, opacity: 0, rotateX: 14, scale: 0.92, transformPerspective: 1200,
+          duration: 0.95, clearProps: 'transform,opacity',
+        }, 0);
+        if (node) tl.from(node, { scale: 0, duration: 0.5, ease: 'back.out(3)' }, 0.25);
+        const chips = sec.querySelectorAll('.card-front .chip');
+        if (chips.length) tl.from(chips, { y: 8, opacity: 0, stagger: 0.03, duration: 0.4 }, 0.45);
+      }
+
+      const grids = [
+        ['.year-strip .month', { y: 18, opacity: 0, stagger: 0.04, duration: 0.5 }],
+        ['.also-card', { y: 22, opacity: 0, scale: 0.96, stagger: 0.05, duration: 0.55 }],
+        ['.workflow-step', { y: 22, opacity: 0, stagger: 0.1, duration: 0.6 }],
+        ['.tool-bar > span', { scaleX: 0, transformOrigin: 'left center', stagger: 0.08, duration: 0.8 }],
+      ];
+      grids.forEach(([sel, vars]) => {
+        const els = Array.from(sec.querySelectorAll(sel)).filter((el) => !el.classList.contains('reveal'));
+        if (els.length) tl.from(els, vars, 0.2);
+      });
+    });
+
+    // The fixed grid backdrop drifts slowly as you scroll through the year
+    gsap.to('.grid-bg', {
+      backgroundPosition: '0px 240px',
+      ease: 'none',
+      scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+    });
+
+    window.addEventListener('load', () => window.ScrollTrigger.refresh());
+  }
+
+  // ---------- Three.js git-graph behind the opening screen (loaded after the page is ready) ----------
+  const heroHost = document.querySelector('.hero-section');
+  if (heroHost) {
+    const load = () => {
+      import('./hero-scene.js')
+        .then((m) => m.startHeroScene(heroHost, { reducedMotion: reduced }))
+        .catch(() => { /* No WebGL or blocked: the CSS backdrop stays */ });
+    };
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 300));
+    if (document.readyState === 'complete') idle(load);
+    else window.addEventListener('load', () => idle(load), { once: true });
+  }
+
+  // ---------- Card tilt that follows the mouse (desktop only) ----------
+  if (finePointer && !reduced) {
+    document.querySelectorAll('.project-section .flip-scene').forEach((sceneEl) => {
+      let frame = 0;
+      sceneEl.addEventListener('pointermove', (e) => {
+        const r = sceneEl.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          sceneEl.style.setProperty('--tilt-x', `${(-y * 6).toFixed(2)}deg`);
+          sceneEl.style.setProperty('--tilt-y', `${(x * 7).toFixed(2)}deg`);
+          sceneEl.style.setProperty('--glare-x', `${((x + 0.5) * 100).toFixed(1)}%`);
+          sceneEl.style.setProperty('--glare-y', `${((y + 0.5) * 100).toFixed(1)}%`);
+          sceneEl.classList.add('is-tilting');
+        });
+      });
+      sceneEl.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(frame);
+        sceneEl.style.setProperty('--tilt-x', '0deg');
+        sceneEl.style.setProperty('--tilt-y', '0deg');
+        sceneEl.classList.remove('is-tilting');
+      });
+    });
+  }
+})();
